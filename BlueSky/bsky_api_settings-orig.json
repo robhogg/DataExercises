@@ -1,0 +1,5 @@
+{
+    "Handle": "e.g. jobloggs.bsky.social",
+    "AppPassword": "Register an app password through Settings > Privacy and Security",
+    "BaseURL": "e.g. https://bsky.social"
+}
