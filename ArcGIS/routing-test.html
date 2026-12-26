@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <title>ARCGIS Maps SDK for JavaScript Tutorials</title>
+        <!-- https://developers.arcgis.com/javascript/latest/tutorials/display-a-map/ -->
+        <!-- https://developers.arcgis.com/javascript/latest/tutorials/get-demographic-data/ -->
+        <style>
+            html, body {
+                height: 100%;
+                margin: 0
+            }
+        </style>
+        <script>
+            globalThis.esriConfig = {
+                apiKey: "AAPTasTgw2NzZ6st6ks3ubtvmYg..ZXNjCrdupsVO10aAZf3Eb91dxxC072ENt0RL9rRbBtuVWP-0QYtam55kWLd2FnokzSwuhhdT7rD1VuXdnVfh1jzZhqrdrTMVkTawbVCDP2iymtP8V_1vJFUL2FJw-I6yFi6pZzS7BwWRwzsXDpu7mB6c3AAZcrbxzvNFC-Sm6hW4NuH-wwBL32VSA6tWuBGnIJDSuy_pr9T2DwiWh-xdLSEwsTtPTchjU8GlAU94-7eLK9knumamng-rAT1_xsNWacxK"
+            }
+        </script>
+        <script src="https://unpkg.com/@esri/arcgis-rest-request@4/dist/bundled/request.umd.js"></script>
+        <script src="https://unpkg.com/@esri/arcgis-rest-demographics@4/dist/bundled/demographics.umd.js"></script>
+        <script type="module" src="https://js.arcgis.com/5.2/"></script>
+    </head>
+    <body>
+        <arcgis-map basemap="arcgis/navigation" center="-1.26071,53.88444" zoom="13" popup-component-enabled>
+            <arcgis-zoom slot="top-left"></arcgis-zoom>
+            <arcgis-search all-placeholder="Get demographic data" popup-disabled slot="top-right"></arcgis-search>
+        </arcgis-map>
+
+        <script type="module">
+            const [{geodecidBufferExecute, geodesicBufferLoad}, Graphic, locator, SimpleFillSymbol] = await arcgis.import([
+                "@arcgis/core/geometry/operators/geodesicBufferOperator.js",
+                "@arcgis/core/Graphic.js",
+                "@arcgis/core/rest/locator.js",
+                "@arcgis/core/symbols/SimpleFillSymbol.js"
+            ]);
+
+            const authentication = arcgisRest.ApiKeyManager.fromKey(esriConfig.apiKey);
+
+            const arcgisSearch = document.querySelector("arcgis-search");
+
+            arcgisSearch.addEventListener("arcgisSelectResult", async (event) => {
+                if (!event.detail.result) {
+                  return;
+                }
+                getDemographicData(event.detail.result.name, event.detail.result.feature.geometry);
+            });
+
+            async function getDemographicData(city, point) {
+            }
+
+            const viewElement = document.querySelector("arcgis-map");
+            viewElement.addEventListener("arcgisViewClick", async (event) => {
+                const params = {
+                    location: event.detail.mapPoint,
+                    outFields: "*"
+                };
+
+                constlocatorUrl = "https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer";
+
+                const address = await locator.locationToAddress(locatorUrl, params);
+                try {
+                    const city = address.attributes.City || address.attributes.Region;
+                    getDemographicData(city, params.location);
+                } catch(error) {
+                    viewElement.graphics.removeAll();
+                    console.log(error);
+                }
+            });
+        </script>
+    </body>
+</html>
