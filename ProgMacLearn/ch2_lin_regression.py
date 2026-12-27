@@ -23,19 +23,7 @@ def train(X,Y,iterations,lr):
         if i % 1000 == 0:
             print(f"Iteration {i}: w={w:.5f}, b={b:.5f} loss={current_loss:.5f}")
 
-        if loss(X,Y,w + lr, b + lr) < current_loss:
-            w = w + lr
-            b = b + lr
-        elif loss(X,Y,w + lr, b - lr) < current_loss:
-            w = w + lr
-            b = b - lr
-        elif loss(X,Y,w - lr, b + lr) < current_loss:
-            w = w - lr
-            b = b + lr
-        elif loss(X,Y,w - lr, b - lr) < current_loss:
-            w = w - lr
-            b = b - lr
-        elif loss(X,Y,w + lr, b) < current_loss:
+        if loss(X,Y,w + lr, b) < current_loss:
             w = w + lr
         elif loss(X,Y,w - lr,b) < current_loss:
             w = w - lr
@@ -48,9 +36,10 @@ def train(X,Y,iterations,lr):
 
     raise Exception(f"Unable to converge after {iterations} iterations")
 
-w,b,i = train(X,Y,50000,0.01)
+w,b,i = train(X,Y,500000,0.0001)
+
 print(f"w={w:.5f}, b={b:.5f} after {i} iterations")
-x = 14
+x = 20 
 y_pred = predict(x,w,b)
 print(f"Prediction: x={x}, y={y_pred:.2f}")
 
