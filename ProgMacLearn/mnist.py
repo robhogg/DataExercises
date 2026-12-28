@@ -27,7 +27,7 @@ class Mnist():
         return np.frombuffer(all_labels, dtype=np.uint8).reshape(-1,1)
 
     def encode_fives(self,Y):
-        return (Y == 8).astype(int)
+        return (Y == 5).astype(int)
 
     def get_Xtrain(self):
         images = self.load_images(f"{self.datadir}train-images-idx3-ubyte.gz")
